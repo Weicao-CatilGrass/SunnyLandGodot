@@ -1,0 +1,116 @@
+[gd_resource type="SpriteFrames" load_steps=20 format=3 uid="uid://cyacb1peh1lht"]
+
+[ext_resource type="Texture2D" uid="uid://txt6sm0g8t6q" path="res://artwork/Sprites/player/climb/player-climb-1.png" id="1_8xv7i"]
+[ext_resource type="Texture2D" uid="uid://b0tw332otum63" path="res://artwork/Sprites/player/climb/player-climb-2.png" id="2_dkflg"]
+[ext_resource type="Texture2D" uid="uid://nm7aeusn3une" path="res://artwork/Sprites/player/climb/player-climb-3.png" id="3_hmtq7"]
+[ext_resource type="Texture2D" uid="uid://c3pnhw6qklskr" path="res://artwork/Sprites/player/crouch/player-crouch-1.png" id="4_ccdpa"]
+[ext_resource type="Texture2D" uid="uid://bfv7bletvwhf7" path="res://artwork/Sprites/player/crouch/player-crouch-2.png" id="5_3liph"]
+[ext_resource type="Texture2D" uid="uid://cldii0yjj12lx" path="res://artwork/Sprites/player/jump/player-jump-2.png" id="6_0b4mt"]
+[ext_resource type="Texture2D" uid="uid://cj77eyrkw83mp" path="res://artwork/Sprites/player/hurt/player-hurt-1.png" id="7_vyd8g"]
+[ext_resource type="Texture2D" uid="uid://6ewi3ugpxs6c" path="res://artwork/Sprites/player/hurt/player-hurt-2.png" id="8_0ltc6"]
+[ext_resource type="Texture2D" uid="uid://d13588qrutdx4" path="res://artwork/Sprites/player/idle/player-idle-1.png" id="9_rax6b"]
+[ext_resource type="Texture2D" uid="uid://dn4om8foxa5bf" path="res://artwork/Sprites/player/idle/player-idle-2.png" id="10_n1nru"]
+[ext_resource type="Texture2D" uid="uid://5e1j0irg44u0" path="res://artwork/Sprites/player/idle/player-idle-3.png" id="11_tqcyu"]
+[ext_resource type="Texture2D" uid="uid://di8jteakistyx" path="res://artwork/Sprites/player/idle/player-idle-4.png" id="12_4cd2t"]
+[ext_resource type="Texture2D" uid="uid://b8864on0sewip" path="res://artwork/Sprites/player/jump/player-jump-1.png" id="13_i72v5"]
+[ext_resource type="Texture2D" uid="uid://dgyslbo5vhor" path="res://artwork/Sprites/player/run/player-run-1.png" id="14_ervu5"]
+[ext_resource type="Texture2D" uid="uid://cyetseet0exp4" path="res://artwork/Sprites/player/run/player-run-2.png" id="15_21rr8"]
+[ext_resource type="Texture2D" uid="uid://dqggwwivg8pmr" path="res://artwork/Sprites/player/run/player-run-3.png" id="16_em0cy"]
+[ext_resource type="Texture2D" uid="uid://b80420n6pv65g" path="res://artwork/Sprites/player/run/player-run-4.png" id="17_06ucg"]
+[ext_resource type="Texture2D" uid="uid://eeud7h2vcjji" path="res://artwork/Sprites/player/run/player-run-5.png" id="18_xjtkb"]
+[ext_resource type="Texture2D" uid="uid://1m1favb6gc5x" path="res://artwork/Sprites/player/run/player-run-6.png" id="19_mby8d"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_8xv7i")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_dkflg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_hmtq7")
+}],
+"loop": true,
+"name": &"climb",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_ccdpa")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_3liph")
+}],
+"loop": true,
+"name": &"crouch",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_0b4mt")
+}],
+"loop": true,
+"name": &"falling",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_vyd8g")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_0ltc6")
+}],
+"loop": true,
+"name": &"hurt",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("9_rax6b")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_n1nru")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_tqcyu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_4cd2t")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("13_i72v5")
+}],
+"loop": true,
+"name": &"jump",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("14_ervu5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_21rr8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_em0cy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_06ucg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_xjtkb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_mby8d")
+}],
+"loop": true,
+"name": &"run",
+"speed": 10.0
+}]

@@ -1,0 +1,64 @@
+[gd_scene load_steps=8 format=3 uid="uid://bddixck6n0xru"]
+
+[ext_resource type="Script" path="res://scripts/Movement.cs" id="1_ismck"]
+[ext_resource type="SpriteFrames" uid="uid://cyacb1peh1lht" path="res://animated_sprite/fox.tres" id="2_brc2x"]
+[ext_resource type="Script" path="res://scripts/CharacterMovementSystem.cs" id="3_n2wgc"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_xwuw2"]
+radius = 6.0
+height = 20.0
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_qy38j"]
+states/Start/position = Vector2(378.667, 100)
+graph_offset = Vector2(63, -56)
+
+[sub_resource type="Animation" id="Animation_u7pjh"]
+resource_name = "new_animation"
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_300ui"]
+_data = {
+"new_animation": SubResource("Animation_u7pjh")
+}
+
+[node name="Fox" type="CharacterBody2D" node_paths=PackedStringArray("_system", "_animatedSprite")]
+script = ExtResource("1_ismck")
+_system = NodePath("MovementSystem")
+_animatedSprite = NodePath("AnimatedSprite2D")
+_jumpForce = 5.0
+_speed = 90.0
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+position = Vector2(0, -16)
+sprite_frames = ExtResource("2_brc2x")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-1, -11)
+shape = SubResource("CapsuleShape2D_xwuw2")
+
+[node name="MovementSystem" type="Node2D" parent="." node_paths=PackedStringArray("_rootNode", "_sprite")]
+script = ExtResource("3_n2wgc")
+_rootNode = NodePath("..")
+_sprite = NodePath("../AnimatedSprite2D")
+MotionChangeSpeed = 10.0
+MaxJumpCount = 2
+JumpHigherOnFastDropping = true
+EnableGrabbingWall = true
+EnableTicTac = true
+TicTacAutoFlipInvertOnJump = true
+
+[node name="Animation" type="Node2D" parent="."]
+
+[node name="AnimationTree" type="AnimationTree" parent="Animation"]
+tree_root = SubResource("AnimationNodeStateMachine_qy38j")
+anim_player = NodePath("../AnimationPlayer")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Animation"]
+root_node = NodePath("../..")
+libraries = {
+"": SubResource("AnimationLibrary_300ui")
+}
+
+[connection signal="Grounded" from="MovementSystem" to="." method="RestoreDash"]
